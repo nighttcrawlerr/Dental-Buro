@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { SiteLeadForm } from "@/components/lead/site-lead-form";
 import { ReviewCard } from "@/components/reviews/review-card";
 import { Container } from "@/components/ui/container";
+import { Photo } from "@/components/ui/photo";
 import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
 import { Reveal } from "@/components/ui/reveal";
 import { RevealWords } from "@/components/ui/reveal-words";
@@ -87,7 +88,18 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[slug]"
       <section className="bg-cream">
         <Container className="grid gap-12 py-16 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-20 lg:py-24">
           <ViewTransition name={`doctor-photo-${doctor.slug}`} share="morph" default="none">
-            <PhotoPlaceholder label="Портрет врача" className="w-full max-w-md" />
+            {doctor.photo ? (
+              <Photo
+                src={doctor.photo}
+                alt={doctor.name}
+                ratio="portrait"
+                sizes="(min-width: 1024px) 26rem, 100vw"
+                priority
+                className="w-full max-w-md"
+              />
+            ) : (
+              <PhotoPlaceholder label="Портрет врача" className="w-full max-w-md" />
+            )}
           </ViewTransition>
 
           <div className="flex flex-col gap-10">

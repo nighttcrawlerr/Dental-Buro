@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { Photo } from "@/components/ui/photo";
 import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
 import type { Doctor } from "@/content/site";
 
@@ -14,7 +15,16 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
   return (
     <Link href={`/doctors/${doctor.slug}`} className="group flex flex-col gap-5">
       <ViewTransition name={`doctor-photo-${doctor.slug}`} share="morph" default="none">
-        <PhotoPlaceholder label="Портрет врача" decorative />
+        {doctor.photo ? (
+          <Photo
+            src={doctor.photo}
+            alt=""
+            ratio="portrait"
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          />
+        ) : (
+          <PhotoPlaceholder label="Портрет врача" decorative />
+        )}
       </ViewTransition>
 
       <span className="flex flex-col gap-2">

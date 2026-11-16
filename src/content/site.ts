@@ -284,6 +284,8 @@ export type Doctor = {
   slug: string;
   name: string;
   role: string;
+  /** Портрет из public/; нет — показываем заглушку. */
+  photo?: string;
   /** Стаж, специализация, текст о враче — только со слов клиники; нет данных — блок не показываем. */
   experience?: string;
   focus?: string;
@@ -308,6 +310,7 @@ export const doctors: Doctor[] = [
     slug: "ponomareva-suriya",
     name: "Пономарева Сурия Арменовна",
     role: "Директор клиники",
+    photo: "/media/doctors/ponomareva-suriya.jpg",
     services: [],
     education: [],
     training: [],
@@ -316,6 +319,7 @@ export const doctors: Doctor[] = [
     slug: "vasilev-evgeniy",
     name: "Васильев Евгений Викторович",
     role: "Стоматолог-хирург, ортопед",
+    photo: "/media/doctors/vasilev-evgeniy.jpg",
     services: ["hirurgiya", "estetika", "implantaciya"],
     education: [],
     training: [],
@@ -325,6 +329,7 @@ export const doctors: Doctor[] = [
     slug: "kirichenko-anna",
     name: "Кириченко Анна Владимировна",
     role: "Врач-ортодонт",
+    photo: "/media/doctors/kirichenko-anna.jpg",
     services: ["ortodontiya"],
     education: [],
     training: [],
@@ -334,6 +339,7 @@ export const doctors: Doctor[] = [
     slug: "kokshareva-diana",
     name: "Кокшарова Диана Дмитриевна",
     role: "Стоматолог-терапевт",
+    photo: "/media/doctors/kokshareva-diana.jpg",
     services: ["terapiya", "gigiena"],
     education: [],
     training: [],
@@ -343,6 +349,7 @@ export const doctors: Doctor[] = [
     slug: "shonvadze-tiniko",
     name: "Шонвадзе Тинико Зурабиевна",
     role: "Стоматолог-терапевт",
+    photo: "/media/doctors/shonvadze-tiniko.jpg",
     services: ["terapiya", "gigiena"],
     education: [],
     training: [],
@@ -352,6 +359,7 @@ export const doctors: Doctor[] = [
     slug: "lagvilava-nikol",
     name: "Лагвилава Николь Артуровна",
     role: "Детский стоматолог",
+    photo: "/media/doctors/lagvilava-nikol.jpg",
     services: ["detskaya"],
     education: [],
     training: [],
