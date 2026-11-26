@@ -103,10 +103,9 @@ export const goals: Goal[] = [
     amount: "teeth",
     lines: [
       {
-        item: "veneer-composite",
+        item: "veneer",
         per: "tooth",
-        max: "veneer",
-        note: "композитный или керамический винир — зависит от задачи",
+        note: "керамический винир под ключ",
       },
     ],
   },

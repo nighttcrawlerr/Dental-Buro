@@ -146,7 +146,6 @@ export const priceSections: PriceSection[] = [
       { name: "Бюгельный протез с замковой фиксацией", unit: "1 протез", price: 125000 },
       { name: "Вкладка/накладка керамическая", unit: "1 конструкция", price: 26000, featured: true },
       { name: "Винир керамический", unit: "1 винир", price: 27500 },
-      { id: "veneer-composite", name: "Винир композитный", unit: "1 винир", price: 12000, featured: true },
       { name: "Снятие штампованной коронки", unit: "1 коронка", price: 2000 },
       { name: "Снятие металлокерамической коронки", unit: "1 коронка", price: 2000 },
       {
