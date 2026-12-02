@@ -41,7 +41,7 @@ export type PriceSection = {
 };
 
 /** Дата, на которую прайс актуален. Обновлять вместе с ценами. */
-export const pricesUpdatedAt = "01.11.2026";
+export const pricesUpdatedAt = "02.12.2026";
 
 export const priceSections: PriceSection[] = [
   {
@@ -79,6 +79,7 @@ export const priceSections: PriceSection[] = [
         price: 4500,
         featured: true,
       },
+      { name: "Отбеливание Flash", unit: "1 процедура", price: 19500, featured: true },
     ],
   },
   {
@@ -332,6 +333,8 @@ export const priceSections: PriceSection[] = [
     title: "Имплантология",
     service: "implantaciya",
     items: [
+      // Акция до 30.12.2026 — после этой даты строку убрать.
+      { name: "Установка имплантата по акции (до 30.12.2026)", unit: "1 имплантат", price: 20000, featured: true },
       { id: "implant", name: "Установка имплантата Biotem под ключ", unit: "1 имплантат", price: 35000, featured: true },
       { name: "Установка имплантата Neodent под ключ", unit: "1 имплантат", price: 40000, featured: true },
       {
