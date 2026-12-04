@@ -25,6 +25,8 @@ export type PriceItem = {
   priceTo?: number;
   /** Единица расчёта из прайса: «1 зуб», «1 визит». */
   unit?: string;
+  /** Пояснение в скобках после названия: что уже входит в цену. */
+  note?: string;
   /** «от» — когда сумма зависит от случая. */
   from?: boolean;
   /** Показывать на странице услуги. */
@@ -41,7 +43,9 @@ export type PriceSection = {
 };
 
 /** Дата, на которую прайс актуален. Обновлять вместе с ценами. */
-export const pricesUpdatedAt = "02.12.2026";
+export const pricesUpdatedAt = "04.12.2026";
+
+const anesthesiaIncluded = "анестезия и снимок входят в стоимость";
 
 export const priceSections: PriceSection[] = [
   {
@@ -52,9 +56,7 @@ export const priceSections: PriceSection[] = [
       { id: "consult", name: "Консультация стоматолога-терапевта", unit: "1 визит", price: 1000, featured: true },
       { id: "kids-consult", name: "Консультация детского стоматолога", unit: "1 визит", price: 1000 },
       { name: "Профилактический осмотр после санации", unit: "1 визит", price: 0 },
-      { id: "caries", name: "Лечение поверхностного кариеса", unit: "1 зуб", price: 6000, featured: true },
-      { name: "Лечение среднего кариеса", unit: "1 зуб", price: 7500 },
-      { name: "Лечение глубокого кариеса", unit: "1 зуб", price: 8500, featured: true },
+      { id: "caries", name: "Лечение кариеса", note: anesthesiaIncluded, unit: "1 зуб", price: 7500, featured: true },
       { name: "Лечение каналов без микроскопа (фронтальная группа)", unit: "1 зуб", price: 13000 },
       { name: "Лечение каналов без микроскопа (премоляры)", unit: "1 зуб", price: 14500 },
       {
@@ -110,8 +112,8 @@ export const priceSections: PriceSection[] = [
         price: 4500,
       },
       { name: "Профессиональная гигиена 14–17 лет", unit: "1 процедура", price: 4500 },
-      { name: "Удаление подвижного молочного зуба", unit: "1 зуб", price: 2000 },
-      { name: "Удаление молочного зуба", unit: "1 зуб", price: 3500 },
+      { name: "Удаление подвижного молочного зуба", note: anesthesiaIncluded, unit: "1 зуб", price: 2000 },
+      { name: "Удаление молочного зуба", note: anesthesiaIncluded, unit: "1 зуб", price: 3500 },
       { name: "Пластика уздечки языка/губы до 1 года", unit: "1 процедура", price: 3000 },
       { name: "Пластика уздечки языка/губы после 1 года", unit: "1 процедура", price: 5500 },
     ],
@@ -122,7 +124,7 @@ export const priceSections: PriceSection[] = [
     service: "estetika",
     items: [
       { name: "Консультация стоматолога-ортопеда", unit: "1 визит", price: 1000 },
-      { id: "veneer", name: "Винир керамический (под ключ)", unit: "1 винир", price: 32000, featured: true },
+      { id: "veneer", name: "Винир керамический (под ключ)", unit: "1 винир", price: 28000, featured: true },
       { name: "Культевая штифтовая вкладка, прямой метод (включая фиксацию)", unit: "1 конструкция", price: 5000 },
       {
         name: "Разборная культевая штифтовая вкладка, непрямой метод (включая фиксацию)",
@@ -146,7 +148,6 @@ export const priceSections: PriceSection[] = [
       { name: "Бюгельный протез с кламмерной фиксацией", unit: "1 протез", price: 80000 },
       { name: "Бюгельный протез с замковой фиксацией", unit: "1 протез", price: 125000 },
       { name: "Вкладка/накладка керамическая", unit: "1 конструкция", price: 26000, featured: true },
-      { name: "Винир керамический", unit: "1 винир", price: 27500 },
       { name: "Снятие штампованной коронки", unit: "1 коронка", price: 2000 },
       { name: "Снятие металлокерамической коронки", unit: "1 коронка", price: 2000 },
       {
@@ -182,18 +183,40 @@ export const priceSections: PriceSection[] = [
     service: "hirurgiya",
     items: [
       { name: "Консультация стоматолога-хирурга", unit: "1 визит", price: 1000 },
-      { id: "extraction", name: "Простое удаление зуба или корня зуба", unit: "1 зуб", price: 6300, featured: true },
-      { name: "Сложное удаление зуба или корня зуба", unit: "1 зуб", price: 8700, featured: true },
-      { name: "Удаление зуба с патологической подвижностью", unit: "1 зуб", price: 2600 },
-      { name: "Сложное удаление временного зуба", unit: "1 зуб", price: 3500 },
+      {
+        id: "extraction",
+        name: "Простое удаление зуба или корня зуба",
+        note: anesthesiaIncluded,
+        unit: "1 зуб",
+        price: 6300,
+        featured: true,
+      },
+      {
+        name: "Сложное удаление зуба или корня зуба",
+        note: anesthesiaIncluded,
+        unit: "1 зуб",
+        price: 7500,
+        featured: true,
+      },
+      {
+        name: "Удаление прорезанного зуба мудрости",
+        note: anesthesiaIncluded,
+        unit: "1 зуб",
+        price: 8500,
+        featured: true,
+      },
+      { name: "Удаление зуба с патологической подвижностью", note: anesthesiaIncluded, unit: "1 зуб", price: 2600 },
+      { name: "Сложное удаление временного зуба", note: anesthesiaIncluded, unit: "1 зуб", price: 3500 },
       {
         name: "Удаление ретенированного/полуретенированного зуба с формированием слизисто-надкостничного лоскута",
+        note: anesthesiaIncluded,
         unit: "1 зуб",
         price: 13500,
       },
       {
         id: "extraction-impacted",
         name: "Сложное удаление ретенированного/полуретенированного зуба",
+        note: anesthesiaIncluded,
         unit: "1 зуб",
         price: 16500,
         featured: true,
@@ -335,11 +358,22 @@ export const priceSections: PriceSection[] = [
     items: [
       // Акция до 30.12.2026 — после этой даты строку убрать.
       { name: "Установка имплантата по акции (до 30.12.2026)", unit: "1 имплантат", price: 20000, featured: true },
-      { id: "implant", name: "Установка имплантата Biotem под ключ", unit: "1 имплантат", price: 35000, featured: true },
-      { name: "Установка имплантата Neodent под ключ", unit: "1 имплантат", price: 40000, featured: true },
+      {
+        id: "implant",
+        name: "Установка имплантата Biotem (хирургическая часть)",
+        unit: "1 имплантат",
+        price: 35000,
+        featured: true,
+      },
+      {
+        name: "Установка имплантата Neodent (хирургическая часть)",
+        unit: "1 имплантат",
+        price: 40000,
+        featured: true,
+      },
       {
         id: "implant-premium",
-        name: "Установка имплантата Nobel под ключ",
+        name: "Установка имплантата Nobel (хирургическая часть)",
         unit: "1 имплантат",
         price: 60000,
         featured: true,
@@ -360,12 +394,24 @@ export const priceSections: PriceSection[] = [
       },
       {
         id: "implant-crown",
-        name: "Изготовление коронки безметалловой на имплантате",
+        name: "Изготовление коронки безметалловой на имплантате Biotem",
         unit: "1 коронка",
-        price: 32000,
+        price: 35000,
         featured: true,
       },
-      { name: "Изготовление коронки безметалловой на имплантате премиум", unit: "1 коронка", price: 37000 },
+      {
+        name: "Изготовление коронки безметалловой на имплантате Neodent",
+        unit: "1 коронка",
+        price: 40000,
+        featured: true,
+      },
+      {
+        id: "implant-crown-premium",
+        name: "Изготовление коронки безметалловой на имплантате Nobel",
+        unit: "1 коронка",
+        price: 60000,
+        featured: true,
+      },
       {
         name: "Индивидуальное формирование десневого края композитными материалами на временной коронке",
         unit: "1 посещение",

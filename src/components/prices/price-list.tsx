@@ -138,6 +138,7 @@ export function PriceList() {
                 <tr key={item.name} className="border-b border-hairline">
                   <th scope="row" className="py-4 pr-6 text-left font-normal text-ink">
                     {item.name}
+                    {item.note ? ` (${item.note})` : null}
                     {item.unit ? (
                       <span className="block text-caption tracking-normal text-graphite">{item.unit}</span>
                     ) : null}

@@ -61,7 +61,12 @@ export const goals: Goal[] = [
         note: "от Biotem до Nobel — систему подберёт врач",
       },
       { item: "healing-cap", per: "tooth" },
-      { item: "implant-crown", per: "tooth" },
+      {
+        item: "implant-crown",
+        per: "tooth",
+        max: "implant-crown-premium",
+        note: "цена зависит от системы импланта",
+      },
     ],
   },
   {
@@ -91,7 +96,7 @@ export const goals: Goal[] = [
         item: "extraction",
         per: "tooth",
         max: "extraction-impacted",
-        note: "от простого удаления до сложного зуба мудрости",
+        note: "от простого удаления до сложного зуба мудрости; анестезия и снимок входят в стоимость",
       },
     ],
   },

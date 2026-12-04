@@ -210,6 +210,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   <tr key={row.name} className="border-t border-hairline last:border-b">
                     <th scope="row" className="py-4 pr-6 text-left font-normal text-ink">
                       {row.name}
+                      {row.note ? ` (${row.note})` : null}
                     </th>
                     <td className="label-mono py-4 text-right whitespace-nowrap text-ink">
                       {formatPriceItem(row)}
