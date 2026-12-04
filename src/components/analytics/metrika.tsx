@@ -68,7 +68,7 @@ export function Metrika() {
       const link = (e.target as Element | null)?.closest?.("a[href]");
       const href = link?.getAttribute("href") ?? "";
       if (href.startsWith("tel:")) reachGoal(goals.phoneClick);
-      else if (/^https:\/\/(t\.me|wa\.me)\//.test(href)) reachGoal(goals.messengerClick);
+      else if (/^https:\/\/(t\.me|wa\.me|web\.max\.ru)\//.test(href)) reachGoal(goals.messengerClick);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

@@ -86,6 +86,9 @@ export default function ContactsPage() {
                 <Button href={clinic.whatsapp} variant="ghost">
                   WhatsApp
                 </Button>
+                <Button href={clinic.max} variant="ghost">
+                  MAX
+                </Button>
               </div>
             </Reveal>
           </div>

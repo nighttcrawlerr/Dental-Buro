@@ -78,6 +78,7 @@ export function Footer() {
               {[
                 ["Telegram", clinic.telegram],
                 ["WhatsApp", clinic.whatsapp],
+                ["MAX", clinic.max],
               ].map(([name, href]) => (
                 <a
                   key={name}
