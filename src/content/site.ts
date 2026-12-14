@@ -513,7 +513,7 @@ export type ReviewPlatform = { name: string; url: string | null };
 export const reviewPlatforms: ReviewPlatform[] = [
   { name: "Яндекс Карты", url: clinic.yandexMaps },
   { name: "2ГИС", url: null },
-  { name: "ПроДокторов", url: null },
+  { name: "ПроДокторов", url: "https://prodoctorov.ru/krasnodar/lpu/118338-dental-byuro/" },
   { name: "НаПоправку", url: null },
 ];
 
