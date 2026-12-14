@@ -43,7 +43,7 @@ export type PriceSection = {
 };
 
 /** Дата, на которую прайс актуален. Обновлять вместе с ценами. */
-export const pricesUpdatedAt = "07.12.2026";
+export const pricesUpdatedAt = "14.12.2026";
 
 const anesthesiaIncluded = "анестезия и снимок входят в стоимость";
 
@@ -207,7 +207,6 @@ export const priceSections: PriceSection[] = [
         price: 8500,
         featured: true,
       },
-      { name: "Удаление зуба с патологической подвижностью", note: anesthesiaIncluded, unit: "1 зуб", price: 2600 },
       { name: "Сложное удаление временного зуба", note: anesthesiaIncluded, unit: "1 зуб", price: 3500 },
       {
         name: "Удаление ретенированного/полуретенированного зуба с формированием слизисто-надкостничного лоскута",
@@ -358,13 +357,11 @@ export const priceSections: PriceSection[] = [
     title: "Имплантология",
     service: "implantaciya",
     items: [
-      // Акция до 30.12.2026 — после этой даты строку убрать.
-      { name: "Установка имплантата по акции (до 30.12.2026)", unit: "1 имплантат", price: 20000, featured: true },
       {
         id: "implant",
         name: "Установка имплантата Biotem (хирургическая часть)",
         unit: "1 имплантат",
-        price: 35000,
+        price: 30000,
         featured: true,
       },
       {
