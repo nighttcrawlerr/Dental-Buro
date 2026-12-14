@@ -66,6 +66,17 @@ export default function ReviewsPage() {
                       {p.name}
                       <span className="sr-only"> (откроется в новой вкладке)</span>
                     </span>
+                    {p.badge ? (
+                      // Картинка с сервера площадки: рейтинг обновляют они, next/image тут не нужен.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={p.badge}
+                        alt={`Рейтинг на ${p.name}`}
+                        width={200}
+                        loading="lazy"
+                        className="ml-auto h-auto max-w-[50%]"
+                      />
+                    ) : null}
                     <ArrowGlyph direction="up-right" className="text-ink" />
                   </a>
                 ) : (

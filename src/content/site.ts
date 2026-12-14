@@ -503,7 +503,12 @@ export const reviews: Review[] = [
   },
 ];
 
-export type ReviewPlatform = { name: string; url: string | null };
+export type ReviewPlatform = {
+  name: string;
+  url: string | null;
+  /** Картинка-рейтинг от самой площадки (их виджет), показывается рядом с названием. */
+  badge?: string;
+};
 
 /**
  * Площадки, где пациенты оставляют отзывы. Ссылка появится, когда клиника
@@ -513,7 +518,11 @@ export type ReviewPlatform = { name: string; url: string | null };
 export const reviewPlatforms: ReviewPlatform[] = [
   { name: "Яндекс Карты", url: clinic.yandexMaps },
   { name: "2ГИС", url: null },
-  { name: "ПроДокторов", url: "https://prodoctorov.ru/krasnodar/lpu/118338-dental-byuro/" },
+  {
+    name: "ПроДокторов",
+    url: "https://prodoctorov.ru/krasnodar/lpu/118338-dental-byuro/",
+    badge: "https://prodoctorov.ru/rating/widget/recommend/118338/200.png",
+  },
   { name: "НаПоправку", url: null },
 ];
 
